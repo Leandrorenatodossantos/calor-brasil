@@ -1,0 +1,7 @@
+# dados brutos: baixe com scripts/baixar_clima.py
+dados/
+# rascunhos locais
+post_linkedin.md
+.venv/
+__pycache__/
+.ipynb_checkpoints/
