@@ -5,7 +5,9 @@ Onde o calor pesou mais, o que o explica e o que esperar para 2027?
 
 Estudo pessoal feito com dados abertos e reprodutível do início ao fim: o download, a análise e os gráficos.
 
-![Anomalia por estado e ano](saidas/clima/02_mapa_calor_uf_ano.png)
+**Página do estudo:** https://leandrorenatodossantos.github.io/calor-brasil/
+
+![2026 por estado: NASA POWER e ERA5](saidas/clima/06_mapa_2026_nasa_era5.png)
 
 ## Principais achados
 
@@ -60,6 +62,7 @@ python scripts/baixar_clima.py        # NOAA, IBGE e Open-Meteo/ERA5 (retoma de 
 python scripts/baixar_clima.py nasa   # NASA POWER
 jupyter nbconvert --to notebook --execute --inplace calor_brasil.ipynb
 python scripts/exportar_painel_clima.py   # opcional: tabelas do painel em saidas/clima/painel/
+python scripts/mapa_2026.py               # mapa de 2026, NASA × ERA5
 ```
 
 A cota diária gratuita do Open-Meteo não cobre as 27 capitais num dia só. As capitais que ficarem sem dados
@@ -72,6 +75,7 @@ para mudar a análise, edite o script e gere o notebook de novo.
 
 | Caminho | Conteúdo |
 |---|---|
+| `index.html` | Página do estudo (GitHub Pages) |
 | `calor_brasil.ipynb` | A análise completa, já executada, com texto e gráficos |
 | `scripts/` | Download dos dados, geração do notebook e exportação das tabelas do painel |
 | `saidas/clima/` | Gráficos (PNG) e resumo em JSON |

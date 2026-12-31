@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Calor no Brasil 2023–2026 e projeção 2027</title>
+<meta name="description" content="2024 foi o ano mais quente no Brasil desde 2001 e 2026 o segundo. Estudo com dados abertos (NASA POWER e ERA5) nas 27 capitais, El Niño e CO₂.">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Calor no Brasil 2023–2026: duas bases de dados, dois mapas">
+<meta property="og:description" content="2024 recorde, 2026 segundo. Em 2026 o país ficou entre +0,74 °C e +1,10 °C acima do normal, conforme a base. Estudo reprodutível com dados abertos.">
+<meta property="og:image" content="https://leandrorenatodossantos.github.io/calor-brasil/saidas/clima/06_mapa_2026_nasa_era5.png">
+<meta property="og:url" content="https://leandrorenatodossantos.github.io/calor-brasil/">
+<meta name="twitter:card" content="summary_large_image">
+<style>
+  :root { --fg:#1d1d1f; --muted:#5f6368; --line:#e3e3e3; --bg:#fafaf7; --card:#fff; --hot:#b2182b; --warn:#c77700; }
+  * { box-sizing: border-box; }
+  body { margin:0; background:var(--bg); color:var(--fg); font:16px/1.6 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif; }
+  main { max-width: 1040px; margin: 0 auto; padding: 32px 20px 64px; }
+  h1 { font-family: Georgia,"Times New Roman",serif; font-weight:400; font-size: clamp(28px,4.5vw,42px); line-height:1.15; margin:0 0 12px; }
+  h2 { font-size: 21px; margin: 44px 0 6px; }
+  .lead { font-size: 18px; color: var(--muted); max-width: 72ch; margin: 0; }
+  .meta { font-size: 14px; color: var(--muted); margin-top: 14px; }
+  .kpis { display:grid; grid-template-columns: repeat(auto-fit, minmax(220px,1fr)); gap: 14px; margin-top: 28px; }
+  .kpi { background:var(--card); border:1px solid var(--line); border-radius:10px; padding:16px 18px; }
+  .kpi .label { font-size:13px; color:var(--muted); margin:0; }
+  .kpi .value { font-family: Georgia,serif; font-size: 30px; margin: 4px 0; font-variant-numeric: tabular-nums; }
+  .kpi .sub { font-size:13px; color:var(--muted); margin:0; line-height:1.45; }
+  .hot { color: var(--hot); }
+  figure { margin: 14px 0 0; background:var(--card); border:1px solid var(--line); border-radius:10px; padding:14px; }
+  figure img { width:100%; height:auto; display:block; }
+  figcaption { font-size:14px; color:var(--muted); margin-top:10px; line-height:1.5; }
+  .note { font-size:15px; color:var(--muted); max-width: 80ch; margin: 0 0 8px; }
+  .callout { background:#fff7e6; border-left:4px solid var(--warn); border-radius:6px; padding:14px 18px; margin-top:16px; }
+  .callout p { margin: 0 0 8px; } .callout p:last-child { margin:0; }
+  table { width:100%; border-collapse:collapse; font-size:14px; background:var(--card); border:1px solid var(--line); border-radius:10px; overflow:hidden; }
+  th, td { text-align:left; padding:10px 12px; border-bottom:1px solid var(--line); vertical-align:top; }
+  th { background:#f2f2ee; font-weight:600; }
+  tr:last-child td { border-bottom:0; }
+  .table-wrap { overflow-x:auto; margin-top: 14px; }
+  a { color:#1a5fb4; }
+  footer { margin-top: 48px; padding-top: 18px; border-top:1px solid var(--line); font-size:14px; color:var(--muted); }
+</style>
+</head>
+<body>
+<main>
+  <h1>Calor no Brasil 2023–2026 e projeção 2027</h1>
+  <p class="lead">Quanto o país esquentou nos últimos anos em relação ao normal de 2001–2020, onde, por quê e o que esperar para 2027, com dados abertos de duas bases independentes nas 27 capitais.</p>
+  <p class="meta">Atualizado em 31/12/2026 · dados diários até 29/12/2026 · <a href="https://github.com/Leandrorenatodossantos/calor-brasil">código e metodologia no GitHub</a></p>
+
+  <div class="kpis">
+    <div class="kpi"><p class="label">Ano mais quente desde 2001</p><p class="value hot">2024</p><p class="sub">Recorde nas duas bases: +1,42 °C (NASA) e +0,79 °C (ERA5) acima do normal.</p></div>
+    <div class="kpi"><p class="label">2026 no ranking</p><p class="value hot">2º</p><p class="sub">Segundo ano mais quente desde 2001, nas duas bases.</p></div>
+    <div class="kpi"><p class="label">2026 acima do normal</p><p class="value">+0,74 a +1,10 °C</p><p class="sub">Média das 27 capitais: ERA5 (piso) e NASA POWER (teto).</p></div>
+    <div class="kpi"><p class="label">Única região de volta ao normal</p><p class="value">Sul</p><p class="sub">Em 2025–2026, nas duas bases. O resto do país seguiu quente.</p></div>
+  </div>
+
+  <h2>2026, estado por estado: duas bases, dois mapas</h2>
+  <p class="note">Mesma escala de cores nos dois mapas. As duas bases concordam no sentido, mas a NASA vê bem mais calor no interior e na Amazônia, onde as reanálises mais divergem.</p>
+  <figure>
+    <img src="saidas/clima/06_mapa_2026_nasa_era5.png" alt="Dois mapas do Brasil por estado em 2026: NASA POWER com média de +1,10 °C acima do normal e ERA5 com +0,74 °C; o Sul aparece perto do normal nos dois.">
+    <figcaption>Temperatura média anual da capital de cada estado, comparada com a média 2001–2020 do mesmo mês.</figcaption>
+  </figure>
+
+  <div class="callout">
+    <p><b>A lição de método.</b> As duas reanálises andam juntas (correlação de 0,96 entre 2001 e 2026) e apontam os mesmos anos de pico. Mas o ERA5 mede cerca de dois terços do aquecimento da NASA: a tendência é de 0,25 °C por década no ERA5 contra 0,49 na NASA, e a diferença cresce nos anos quentes e secos.</p>
+    <p>Só com a NASA, a conclusão seria "os quatro últimos anos são os quatro mais quentes". Com a segunda base, isso só se confirma para 2024 e 2026: no ERA5, 2023 fica em 3º e 2025 em 6º. Por isso este estudo trabalha com faixa, e não com um número único.</p>
+  </div>
+
+  <h2>Ano a ano</h2>
+  <p class="note">Média das 27 capitais na NASA POWER, base principal do estudo. Leia os valores como teto.</p>
+  <figure><img src="saidas/clima/01_anomalia_anual_brasil.png" alt="Barras da anomalia anual de temperatura do Brasil, 2001 a 2026, com 2023 a 2026 em destaque e 2024 como o mais alto."></figure>
+
+  <h2>Por estado e ano</h2>
+  <p class="note">Cada célula é a anomalia da capital naquele ano (NASA POWER).</p>
+  <figure><img src="saidas/clima/02_mapa_calor_uf_ano.png" alt="Mapa de calor com os 27 estados nas linhas e os anos nas colunas, mais quente no Norte e no Centro-Oeste em 2023 e 2024."></figure>
+
+  <h2>Sensação térmica</h2>
+  <p class="note">Dias com sensação máxima ≥ 41 °C, a faixa de "perigo" da tabela de índice de calor da NOAA/NWS, somados nas capitais. A sensação subiu mais que a temperatura, e quase todos esses dias caem no Norte. A contagem é sensível à fonte e ao limiar.</p>
+  <figure><img src="saidas/clima/03_dias_perigo_sensacao.png" alt="Contagem anual de dias com sensação térmica de perigo, que salta para centenas em 2023, 2024 e 2026."></figure>
+
+  <h2>O que explica o calor</h2>
+  <p class="note">Modelo de regressão mensal: uma tendência de fundo, que acompanha a alta do CO₂ (de 371 para 429 ppm desde 2001), mais o El Niño, que chega ao Brasil com cerca de 2 meses de atraso, mais a seca (chuva, radiação e umidade). A análise mostra correlação; o vínculo causal com a influência humana vem do IPCC AR6, Grupo de Trabalho I (2021).</p>
+  <figure><img src="saidas/clima/04_fatores_por_ano.png" alt="Barras empilhadas com a contribuição de tendência, El Niño, umidade, radiação e chuva para a anomalia de cada ano."></figure>
+
+  <h2>2027: projeção estatística</h2>
+  <p class="note">Com o El Niño no pico (ONI de +2,73 em set–nov/2026), o modelo projeta o 1º semestre como o período mais quente e um 2º semestre mais ameno. A média anual central fica em +1,27 °C, com faixa de 80% de +0,81 a +1,73 °C, na escala da NASA. No teste com 2023–2026, o modelo subestimou cada ano em 0,4 a 0,8 °C.</p>
+  <figure><img src="saidas/clima/05_previsao_2027.png" alt="Projeção mensal da anomalia de temperatura para 2027, com faixa de incerteza, mais alta no início do ano."></figure>
+  <div class="callout"><p><b>Isto não é previsão oficial.</b> É uma projeção estatística de um estudo pessoal. Para previsão do tempo e do clima, consulte o <a href="https://portal.inmet.gov.br/">INMET</a> e o <a href="https://www.cptec.inpe.br/">CPTEC/INPE</a>.</p></div>
+
+  <h2>Quanto confiar em cada conclusão</h2>
+  <div class="table-wrap"><table>
+    <thead><tr><th>Pergunta</th><th>Resposta</th><th>Confiança</th></tr></thead>
+    <tbody>
+      <tr><td>Os últimos anos foram os mais quentes?</td><td>2024 recorde e 2026 segundo nas duas bases; os quatro anos no topo só na NASA</td><td>Alta para 2024 e 2026</td></tr>
+      <tr><td>Quanto?</td><td>2026: entre +0,74 °C (ERA5) e +1,10 °C (NASA)</td><td>Média: depende da fonte</td></tr>
+      <tr><td>Onde?</td><td>Sul de volta ao normal nas duas bases; concentração no Norte e no Centro-Oeste só na NASA</td><td>Alta para o Sul</td></tr>
+      <tr><td>Sensação térmica?</td><td>Subiu mais que a temperatura; dias ≥ 41 °C multiplicaram, no Norte</td><td>Média</td></tr>
+      <tr><td>Por quê?</td><td>Tendência de fundo + El Niño + seca</td><td>Média: correlação</td></tr>
+      <tr><td>2027?</td><td>1º semestre muito quente; ano em torno de +1,3 °C (+0,8 a +1,7), escala NASA</td><td>Baixa a média</td></tr>
+    </tbody>
+  </table></div>
+
+  <h2>Fontes</h2>
+  <div class="table-wrap"><table>
+    <thead><tr><th>Dado</th><th>Fonte</th></tr></thead>
+    <tbody>
+      <tr><td>Temperatura, umidade, vento, chuva e radiação diárias, 2001–2026, um ponto por capital</td><td><a href="https://power.larc.nasa.gov/">NASA POWER</a> (MERRA-2/GEOS), NASA Langley Research Center</td></tr>
+      <tr><td>Os mesmos dados, nas mesmas 27 capitais</td><td><a href="https://open-meteo.com/en/docs/historical-weather-api">Open-Meteo</a> (ERA5/ERA5-Land), CC BY 4.0. Contém informações modificadas do Copernicus Climate Change Service</td></tr>
+      <tr><td>El Niño / La Niña (ONI)</td><td><a href="https://www.cpc.ncep.noaa.gov/data/indices/oni.ascii.txt">NOAA Climate Prediction Center</a></td></tr>
+      <tr><td>CO₂ atmosférico</td><td><a href="https://gml.noaa.gov/ccgg/trends/">NOAA Global Monitoring Laboratory, Mauna Loa</a></td></tr>
+      <tr><td>Contorno dos estados</td><td><a href="https://servicodados.ibge.gov.br/api/docs/malhas?versao=3">IBGE, API de malhas</a></td></tr>
+    </tbody>
+  </table></div>
+
+  <footer>
+    <p><b>Método:</b> o normal é a média 2001–2020 do mesmo mês na mesma capital. "Brasil" é a média simples das 27 capitais, sem ponderar por área ou população. As reanálises são modelos alimentados por observações, não estações meteorológicas, e a capital representa o estado. Detalhes, código e notebook no <a href="https://github.com/Leandrorenatodossantos/calor-brasil">repositório do GitHub</a>.</p>
+    <p>Estudo pessoal com dados abertos. Críticas à metodologia são bem-vindas.</p>
+  </footer>
+</main>
+</body>
+</html>
